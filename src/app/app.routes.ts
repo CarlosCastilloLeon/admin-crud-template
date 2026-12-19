@@ -1,0 +1,28 @@
+import { Routes } from '@angular/router';
+import { AdminLayout } from './layout/admin-layout';
+
+/**
+ * Todas las pantallas viven dentro del shell administrativo y cada
+ * módulo se carga de forma diferida (lazy) con loadComponent.
+ * El login, cuando exista, irá fuera del shell.
+ */
+export const routes: Routes = [
+  {
+    path: '',
+    component: AdminLayout,
+    children: [
+      { path: '', redirectTo: 'inicio', pathMatch: 'full' },
+      {
+        path: 'inicio',
+        loadComponent: () =>
+          import('./features/inicio/inicio-page').then((m) => m.InicioPage),
+      },
+      {
+        path: 'catalogos',
+        loadComponent: () =>
+          import('./features/catalogos/catalogos-page').then((m) => m.CatalogosPage),
+      },
+      { path: '**', redirectTo: 'inicio' },
+    ],
+  },
+];

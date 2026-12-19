@@ -1,0 +1,86 @@
+<div
+  class="shell"
+  [class.shell--collapsed]="layout.sidebarCollapsed()"
+  [class.shell--mobile-open]="layout.mobileSidebarOpen()"
+>
+  <header class="topbar">
+    <div class="topbar__left">
+      <p-button
+        icon="pi pi-bars"
+        [text]="true"
+        [rounded]="true"
+        severity="secondary"
+        ariaLabel="Mostrar u ocultar menú"
+        (onClick)="layout.toggleSidebar()"
+      />
+      <a class="brand" routerLink="/inicio" aria-label="Ir a inicio">
+        <span class="brand__logo"><i class="pi pi-th-large"></i></span>
+        <span class="brand__name">Mi Empresa</span>
+      </a>
+    </div>
+
+    <div class="user-menu">
+      <button
+        type="button"
+        class="user-menu__button"
+        (click)="menuUsuarioAbierto.set(!menuUsuarioAbierto())"
+        aria-haspopup="menu"
+        [attr.aria-expanded]="menuUsuarioAbierto()"
+      >
+        <p-avatar [label]="auth.usuario().iniciales" shape="circle" />
+        <span class="user-menu__text">
+          <strong>{{ auth.usuario().nombre }}</strong>
+          <small>{{ auth.usuario().rol }}</small>
+        </span>
+        <i class="pi pi-angle-down"></i>
+      </button>
+
+      @if (menuUsuarioAbierto()) {
+        <div class="user-menu__dropdown" role="menu">
+          <div class="user-menu__info">
+            <strong>{{ auth.usuario().nombre }}</strong>
+            <small>{{ auth.usuario().correo }}</small>
+          </div>
+          <button type="button" role="menuitem" (click)="cerrarSesion()">
+            <i class="pi pi-sign-out"></i> Cerrar sesión
+          </button>
+        </div>
+      }
+    </div>
+  </header>
+
+  <aside class="sidebar" aria-label="Menú principal">
+    <nav>
+      <p class="sidebar__section">Módulos</p>
+      @for (item of menu; track item.ruta) {
+        <a
+          class="sidebar__link"
+          [routerLink]="item.ruta"
+          routerLinkActive="sidebar__link--active"
+          [title]="item.etiqueta"
+          (click)="layout.closeMobileSidebar()"
+        >
+          <i [class]="item.icono"></i>
+          <span>{{ item.etiqueta }}</span>
+        </a>
+      }
+    </nav>
+    <p class="sidebar__footer">Plantilla CRUD<br />Angular + PrimeNG</p>
+  </aside>
+
+  @if (layout.mobileSidebarOpen()) {
+    <button
+      type="button"
+      class="backdrop"
+      aria-label="Cerrar menú"
+      (click)="layout.closeMobileSidebar()"
+    ></button>
+  }
+
+  <main class="content">
+    <router-outlet />
+  </main>
+</div>
+
+<p-toast position="top-right" />
+<p-confirmdialog />
