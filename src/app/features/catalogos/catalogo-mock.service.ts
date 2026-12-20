@@ -32,12 +32,12 @@ export class CatalogoMockService {
     const filtrados = this.items.filter((item) => {
       const coincideClave =
         !filtros.clave ||
-        item.clave.toLowerCase().includes(filtros.clave.trim().toLowerCase());
+        normalizarBusqueda(item.clave).includes(normalizarBusqueda(filtros.clave));
       const coincideDescripcion =
         !filtros.descripcion ||
-        item.descripcion
-          .toLowerCase()
-          .includes(filtros.descripcion.trim().toLowerCase());
+        normalizarBusqueda(item.descripcion).includes(
+          normalizarBusqueda(filtros.descripcion),
+        );
       const coincideStatus = !filtros.status || item.status === filtros.status;
       return coincideClave && coincideDescripcion && coincideStatus;
     });
@@ -100,6 +100,15 @@ export class CatalogoMockService {
       (item) => item.id !== excluirId && item.clave.toLowerCase() === buscada,
     );
   }
+}
+
+/** Búsqueda sin acentos ni mayúsculas: "logistica" encuentra "Logística". */
+function normalizarBusqueda(texto: string): string {
+  return texto
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .trim();
 }
 
 function normalizar(datos: CatalogoGuardar): CatalogoGuardar {

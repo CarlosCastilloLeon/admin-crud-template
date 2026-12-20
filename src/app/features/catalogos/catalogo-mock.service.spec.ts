@@ -37,6 +37,18 @@ describe('CatalogoMockService', () => {
     ).toBe(true);
   });
 
+  it('filtra por descripción sin acentos', async () => {
+    const servicio = new CatalogoMockService();
+    const pagina = await firstValueFrom(
+      servicio.listar({
+        ...consultaBase,
+        filtros: { clave: '', descripcion: 'logistica', status: '' },
+      }),
+    );
+
+    expect(pagina.content.map((item) => item.descripcion)).toContain('Logística');
+  });
+
   it('rechaza una clave duplicada', async () => {
     const servicio = new CatalogoMockService();
     await expect(
