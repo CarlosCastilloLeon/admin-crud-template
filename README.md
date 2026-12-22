@@ -55,6 +55,14 @@ npm test        # tests unitarios (Vitest)
   - **Baja lógica**: activar/desactivar con ConfirmDialog, sin borrado físico.
   - Toast de éxito/error, loading en tabla y estado vacío.
   - 56 registros semilla deterministas para paginar/filtrar/ordenar.
+- **Panel CREAR CRUD** (`src/app/features/crear-crud/`, ruta `/crear-crud`):
+  diseñador de definiciones de CRUD nuevos. Edita datos generales, campos
+  con todos sus metadatos, endpoints POST y exportación, con vista previa
+  en vivo y validación de la definición. Exporta `crud-definition.json` y
+  `especificacion-crud.md`, que son el documento que se entrega a mf para
+  generar el código con la skill `generar-crud-angular-primeng` (ver
+  `docs/generador-crud/`). El panel no genera archivos desde el navegador;
+  guarda el borrador en localStorage.
 - **Inicio** con acceso a los módulos.
 
 ## Qué es mock y cómo se conecta el backend real

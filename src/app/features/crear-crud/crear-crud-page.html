@@ -1,0 +1,184 @@
+<app-page-header
+  titulo="CREAR CRUD"
+  subtitulo="Diseña la definición de un CRUD nuevo y exporta el documento + JSON para generarlo con la skill."
+/>
+
+<section class="panel acciones">
+  <p-button label="Cargar ejemplo Catálogos" icon="pi pi-copy" severity="secondary" [outlined]="true" (onClick)="cargarEjemplo()" />
+  <p-button label="Empezar en blanco" icon="pi pi-file" severity="secondary" [outlined]="true" (onClick)="empezarEnBlanco()" />
+  <label class="importar">
+    <i class="pi pi-upload"></i> Importar JSON
+    <input type="file" accept="application/json" (change)="importar($event)" hidden />
+  </label>
+  <span class="acciones__espacio"></span>
+  <p-button label="Exportar JSON" icon="pi pi-download" severity="secondary" (onClick)="exportarJson()" />
+  <p-button label="Exportar especificación" icon="pi pi-file-export" (onClick)="exportarDocumento()" />
+</section>
+
+@if (!esValida()) {
+  <section class="panel errores" role="alert">
+    <h2>Antes de exportar, corrige:</h2>
+    <ul>
+      @for (error of errores(); track error) {
+        <li>{{ error }}</li>
+      }
+    </ul>
+  </section>
+}
+
+<section class="panel">
+  <h2>Datos generales</h2>
+  <div class="generales">
+    <label><span>Nombre (kebab-case)</span>
+      <input pInputText [ngModel]="definicion().crud.name" (ngModelChange)="actualizarCrud('name', $event)" placeholder="ordenes-compra" /></label>
+    <label><span>Entidad (singular)</span>
+      <input pInputText [ngModel]="definicion().crud.entity" (ngModelChange)="actualizarCrud('entity', $event)" placeholder="orden-compra" /></label>
+    <label><span>Título</span>
+      <input pInputText [ngModel]="definicion().crud.title" (ngModelChange)="actualizarCrud('title', $event)" placeholder="Órdenes de compra" /></label>
+    <label><span>Ruta</span>
+      <input pInputText [ngModel]="definicion().crud.route" (ngModelChange)="actualizarCrud('route', $event)" placeholder="ordenes-compra" /></label>
+    <label><span>Icono de menú</span>
+      <input pInputText [ngModel]="definicion().crud.menuIcon" (ngModelChange)="actualizarCrud('menuIcon', $event)" placeholder="pi pi-table" /></label>
+    <label><span>Modo de baja</span>
+      <p-select [ngModel]="definicion().crud.deleteMode" (ngModelChange)="actualizarCrud('deleteMode', $event)"
+        [options]="modosBaja" optionLabel="etiqueta" optionValue="valor" [style]="{ width: '100%' }" /></label>
+    <label class="check">
+      <p-checkbox [binary]="true" [ngModel]="definicion().export.excel" (ngModelChange)="actualizarExport('excel', $event)" />
+      <span>Export Excel</span></label>
+    <label class="check">
+      <p-checkbox [binary]="true" [ngModel]="definicion().export.pdf" (ngModelChange)="actualizarExport('pdf', $event)" />
+      <span>Export PDF</span></label>
+  </div>
+</section>
+
+<section class="panel">
+  <div class="panel__cabecera">
+    <h2>Campos</h2>
+    <p-button label="Agregar campo" icon="pi pi-plus" size="small" (onClick)="agregarCampo()" />
+  </div>
+  <div class="tabla-scroll">
+    <table class="campos">
+      <thead>
+        <tr>
+          <th>Propiedad</th><th>Tipo</th><th>Etiqueta</th><th>Input</th>
+          <th>Req.</th><th>Default</th><th>Default filtro</th><th>Deshab.</th>
+          <th>Directiva</th><th>Min</th><th>Max</th><th>Máx. car.</th>
+          <th>Pipe</th><th>Editable</th><th>LOV</th><th>PopUp (método)</th>
+          <th>Filtro</th><th>Tabla</th><th>Form.</th><th>Ordenable</th><th>Visible</th><th></th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (campo of definicion().fields; track $index) {
+          <tr>
+            <td><input pInputText [ngModel]="campo.property" (ngModelChange)="actualizarCampo($index, { property: $event })" placeholder="clave" /></td>
+            <td><p-select [ngModel]="campo.type" (ngModelChange)="actualizarCampo($index, { type: $event })" [options]="tipos" optionLabel="etiqueta" optionValue="valor" /></td>
+            <td><input pInputText [ngModel]="campo.label" (ngModelChange)="actualizarCampo($index, { label: $event })" placeholder="Clave" /></td>
+            <td><p-select [ngModel]="campo.inputType" (ngModelChange)="actualizarCampo($index, { inputType: $event })" [options]="inputs" optionLabel="etiqueta" optionValue="valor" /></td>
+            <td><p-checkbox [binary]="true" [ngModel]="campo.required" (ngModelChange)="actualizarCampo($index, { required: $event })" /></td>
+            <td><input pInputText [ngModel]="textoDefault(campo.default)" (ngModelChange)="actualizarDefault($index, 'default', $event)" /></td>
+            <td><input pInputText [ngModel]="textoDefault(campo.defaultFilter)" (ngModelChange)="actualizarDefault($index, 'defaultFilter', $event)" /></td>
+            <td><p-checkbox [binary]="true" [ngModel]="campo.disabled" (ngModelChange)="actualizarCampo($index, { disabled: $event })" /></td>
+            <td><p-select [ngModel]="campo.directive ?? ''" (ngModelChange)="actualizarCampo($index, { directive: $event || null })" [options]="directivas" optionLabel="etiqueta" optionValue="valor" /></td>
+            <td><input pInputText type="number" [ngModel]="campo.min" (ngModelChange)="actualizarCampo($index, { min: $event === '' ? null : +$event })" /></td>
+            <td><input pInputText type="number" [ngModel]="campo.max" (ngModelChange)="actualizarCampo($index, { max: $event === '' ? null : +$event })" /></td>
+            <td><input pInputText type="number" [ngModel]="campo.maxLength" (ngModelChange)="actualizarCampo($index, { maxLength: $event === '' ? null : +$event })" /></td>
+            <td><input pInputText [ngModel]="campo.pipe ?? ''" (ngModelChange)="actualizarCampo($index, { pipe: $event || null })" placeholder="date" /></td>
+            <td><p-checkbox [binary]="true" [ngModel]="campo.editable" (ngModelChange)="actualizarCampo($index, { editable: $event })" /></td>
+            <td><input pInputText [ngModel]="campo.lov ?? ''" (ngModelChange)="actualizarCampo($index, { lov: $event || null })" placeholder="getStatus" /></td>
+            <td><input pInputText [ngModel]="campo.popup?.searchMethod ?? ''" (ngModelChange)="actualizarPopup($index, $event)" placeholder="buscarContactos" /></td>
+            <td><p-checkbox [binary]="true" [ngModel]="campo.inFilter" (ngModelChange)="actualizarCampo($index, { inFilter: $event })" /></td>
+            <td><p-checkbox [binary]="true" [ngModel]="campo.inGrid" (ngModelChange)="actualizarCampo($index, { inGrid: $event })" /></td>
+            <td><p-checkbox [binary]="true" [ngModel]="campo.inForm" (ngModelChange)="actualizarCampo($index, { inForm: $event })" /></td>
+            <td><p-checkbox [binary]="true" [ngModel]="campo.sortable" (ngModelChange)="actualizarCampo($index, { sortable: $event })" /></td>
+            <td><p-checkbox [binary]="true" [ngModel]="campo.visible" (ngModelChange)="actualizarCampo($index, { visible: $event })" /></td>
+            <td class="fila-acciones">
+              <p-button icon="pi pi-arrow-up" severity="secondary" [text]="true" size="small" ariaLabel="Subir campo" (onClick)="moverCampo($index, -1)" />
+              <p-button icon="pi pi-arrow-down" severity="secondary" [text]="true" size="small" ariaLabel="Bajar campo" (onClick)="moverCampo($index, 1)" />
+              <p-button icon="pi pi-trash" severity="danger" [text]="true" size="small" ariaLabel="Quitar campo" (onClick)="quitarCampo($index)" />
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="panel">
+  <h2>Endpoints (POST, mock con forma de API)</h2>
+  <div class="tabla-scroll">
+    <table class="endpoints">
+      <thead><tr><th>Nombre</th><th>Método</th><th>URL</th></tr></thead>
+      <tbody>
+        @for (endpoint of definicion().endpoints; track $index) {
+          <tr>
+            <td><input pInputText [ngModel]="endpoint.name" (ngModelChange)="actualizarEndpoint($index, 'name', $event)" /></td>
+            <td><p-tag value="POST" severity="info" /></td>
+            <td><input pInputText [ngModel]="endpoint.url" (ngModelChange)="actualizarEndpoint($index, 'url', $event)" /></td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+  <p class="nota">Payload y response de ejemplo viajan en el JSON exportado y se ajustan al generar.</p>
+</section>
+
+<section class="panel">
+  <h2>Vista previa: {{ definicion().crud.title || 'CRUD sin título' }}</h2>
+
+  <div class="previa-filtros">
+    @for (campo of camposFiltro(); track campo.property) {
+      <label><span>{{ campo.label || campo.property }}</span>
+        @if (campo.inputType === 'select') {
+          <p-select [options]="[{ etiqueta: 'Todos', valor: '' }]" optionLabel="etiqueta" optionValue="valor" [style]="{ width: '100%' }" />
+        } @else if (campo.inputType === 'checkbox' || campo.inputType === 'switch') {
+          <p-checkbox [binary]="true" />
+        } @else {
+          <input pInputText [placeholder]="'Buscar por ' + (campo.label || campo.property)" />
+        }
+      </label>
+    }
+    <p-button label="Buscar" icon="pi pi-search" />
+  </div>
+
+  <div class="tabla-scroll">
+    <table class="previa-tabla">
+      <thead>
+        <tr>
+          @for (campo of camposGrid(); track campo.property) {
+            <th>{{ campo.label || campo.property }} @if (campo.sortable) { <i class="pi pi-sort-alt"></i> }</th>
+          }
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (fila of filas(); track $index) {
+          <tr>
+            @for (campo of camposGrid(); track campo.property) {
+              <td>{{ fila[campo.property] }}</td>
+            }
+            <td><i class="pi pi-pencil"></i></td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Formulario de alta (simulado)</h3>
+  <div class="previa-form">
+    @for (campo of camposForm(); track campo.property) {
+      <label><span>{{ campo.label || campo.property }}{{ campo.required ? ' *' : '' }}</span>
+        @switch (campo.inputType) {
+          @case ('select') {
+            <p-select [options]="[]" [placeholder]="campo.lov ? 'Opciones de ' + campo.lov + '()' : 'Sin LOV'" [style]="{ width: '100%' }" />
+          }
+          @case ('textarea') { <textarea pInputText rows="3"></textarea> }
+          @case ('checkbox') { <p-checkbox [binary]="true" /> }
+          @case ('switch') { <p-checkbox [binary]="true" /> }
+          @case ('date') { <input pInputText type="date" /> }
+          @case ('popup') { <input pInputText placeholder="Seleccionar…" readonly /> }
+          @default { <input pInputText [attr.maxlength]="campo.maxLength" [disabled]="campo.disabled" /> }
+        }
+      </label>
+    }
+  </div>
+</section>
