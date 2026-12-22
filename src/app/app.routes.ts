@@ -30,6 +30,13 @@ export const routes: Routes = [
           ),
       },
       {
+        path: 'marcas-autos',
+        loadComponent: () =>
+          import('./features/marcas-autos/marcas-autos-page').then(
+            (m) => m.MarcasAutosPage,
+          ),
+      },
+      {
         path: 'crear-crud',
         loadComponent: () =>
           import('./features/crear-crud/crear-crud-page').then(

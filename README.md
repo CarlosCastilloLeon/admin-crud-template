@@ -73,6 +73,15 @@ npm test        # tests unitarios (Vitest)
   **Export Excel en cliente** sobre los registros filtrados (SpreadsheetML
   `.xls`, sin dependencias nuevas). Las directivas compartidas viven en
   `src/app/shared/only-numbers.directive.ts` y `upper-case.directive.ts`.
+- **CRUD Marcas autos** (`src/app/features/marcas-autos/`, ruta
+  `/marcas-autos`): segundo CRUD generado con la skill
+  `generar-crud-angular-primeng` desde una especificación exportada del
+  panel (ver `docs/generador-crud/especificacion-crud-marcas-autos.md`).
+  Clave numérica Only Numbers (máx. 10), descripción UpperCase (máx. 25),
+  status A/I desde la LOV `getStatus()`, modelo texto libre requerido sin
+  directiva ni máximo, cinco endpoints POST mock bajo
+  `/api/catalogos/marcasAutos/`, baja lógica y **Export Excel en cliente**
+  sobre los registros filtrados.
 - **Inicio** con acceso a los módulos.
 
 ## Qué es mock y cómo se conecta el backend real
