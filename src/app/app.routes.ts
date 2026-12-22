@@ -23,6 +23,13 @@ export const routes: Routes = [
           import('./features/catalogos/catalogos-page').then((m) => m.CatalogosPage),
       },
       {
+        path: 'tipos-transporte',
+        loadComponent: () =>
+          import('./features/tipos-transporte/tipos-transporte-page').then(
+            (m) => m.TiposTransportePage,
+          ),
+      },
+      {
         path: 'crear-crud',
         loadComponent: () =>
           import('./features/crear-crud/crear-crud-page').then(

@@ -1,0 +1,179 @@
+{
+  "crud": {
+    "deleteMode": "logical",
+    "entity": "tipo-transporte",
+    "idProperty": "id",
+    "menuIcon": "pi pi-list",
+    "name": "tipos-transporte",
+    "route": "tipos-transporte",
+    "title": "Tipos Transporte"
+  },
+  "endpoints": [
+    {
+      "method": "POST",
+      "name": "getAllDataPagination",
+      "payload": {
+        "filters": {
+          "clave": "",
+          "descripcion": "",
+          "status": "T"
+        },
+        "page": 0,
+        "size": 10,
+        "sortDirection": "asc",
+        "sortField": "clave"
+      },
+      "response": {
+        "content": [
+          {
+            "clave": 1001,
+            "descripcion": "VENTAS",
+            "id": 1,
+            "status": "A"
+          }
+        ],
+        "page": 0,
+        "size": 10,
+        "totalElements": 1,
+        "totalPages": 1
+      },
+      "url": "/api/catalogos/tiposTransporte/getAllDataPagination"
+    },
+    {
+      "method": "POST",
+      "name": "getDataById",
+      "payload": {
+        "id": 1
+      },
+      "response": {
+        "clave": 1001,
+        "descripcion": "VENTAS",
+        "id": 1,
+        "status": "A"
+      },
+      "url": "/api/catalogos/tiposTransporte/getDataById"
+    },
+    {
+      "method": "POST",
+      "name": "create",
+      "payload": {
+        "clave": 1009,
+        "descripcion": "MANTENIMIENTO",
+        "status": "A"
+      },
+      "response": {
+        "clave": 1009,
+        "descripcion": "MANTENIMIENTO",
+        "id": 57,
+        "status": "A"
+      },
+      "url": "/api/catalogos/tiposTransporte/create"
+    },
+    {
+      "method": "POST",
+      "name": "update",
+      "payload": {
+        "clave": 1001,
+        "descripcion": "VENTAS",
+        "id": 1,
+        "status": "A"
+      },
+      "response": {
+        "clave": 1001,
+        "descripcion": "VENTAS",
+        "id": 1,
+        "status": "A"
+      },
+      "url": "/api/catalogos/tiposTransporte/update"
+    },
+    {
+      "method": "POST",
+      "name": "delete",
+      "payload": {
+        "id": 1
+      },
+      "response": {
+        "clave": 1001,
+        "descripcion": "VENTAS",
+        "id": 1,
+        "status": "I"
+      },
+      "url": "/api/catalogos/tiposTransporte/delete"
+    }
+  ],
+  "export": {
+    "excel": true,
+    "pdf": false
+  },
+  "fields": [
+    {
+      "default": null,
+      "defaultFilter": null,
+      "directive": "onlyNumbers",
+      "disabled": false,
+      "editable": true,
+      "inFilter": true,
+      "inForm": true,
+      "inGrid": true,
+      "inputType": "text",
+      "label": "Clave",
+      "lov": null,
+      "max": null,
+      "maxLength": 10,
+      "min": null,
+      "pipe": null,
+      "popup": null,
+      "property": "clave",
+      "required": true,
+      "sortable": true,
+      "type": "number",
+      "visible": true
+    },
+    {
+      "default": null,
+      "defaultFilter": null,
+      "directive": "upperCase",
+      "disabled": false,
+      "editable": true,
+      "inFilter": true,
+      "inForm": true,
+      "inGrid": true,
+      "inputType": "text",
+      "label": "Descripción",
+      "lov": null,
+      "max": null,
+      "maxLength": 25,
+      "min": null,
+      "pipe": null,
+      "popup": null,
+      "property": "descripcion",
+      "required": true,
+      "sortable": true,
+      "type": "string",
+      "visible": true
+    },
+    {
+      "default": "A",
+      "defaultFilter": "T",
+      "directive": null,
+      "disabled": false,
+      "editable": true,
+      "inFilter": true,
+      "inForm": true,
+      "inGrid": true,
+      "inputType": "select",
+      "label": "Status",
+      "lov": "getStatus",
+      "max": null,
+      "maxLength": null,
+      "min": null,
+      "pipe": null,
+      "popup": null,
+      "property": "status",
+      "required": true,
+      "sortable": true,
+      "type": "string",
+      "visible": true
+    }
+  ]
+}
