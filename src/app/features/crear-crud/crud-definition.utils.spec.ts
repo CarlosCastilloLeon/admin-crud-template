@@ -6,8 +6,40 @@ import {
 } from './crud-definition.utils';
 
 describe('crud-definition.utils', () => {
-  it('el ejemplo Catálogos es una definición válida', () => {
-    expect(validarDefinicion(definicionEjemplo())).toEqual([]);
+  it('el ejemplo Catálogos no se puede exportar como CRUD nuevo sin renombrarlo', () => {
+    const errores = validarDefinicion(definicionEjemplo());
+    expect(errores.some((e) => e.includes("nombre 'catalogos' ya existe"))).toBe(true);
+    expect(errores.some((e) => e.includes("ruta 'catalogos' ya existe"))).toBe(true);
+    expect(errores.some((e) => e.includes("entidad 'catalogo' ya existe"))).toBe(true);
+  });
+
+  it('una definición renombrada desde el ejemplo es válida', () => {
+    const def = definicionEjemplo();
+    def.crud.name = 'ordenes-compra';
+    def.crud.entity = 'orden-compra';
+    def.crud.route = 'ordenes-compra';
+    expect(validarDefinicion(def)).toEqual([]);
+  });
+
+  it('rechaza reutilizar la ruta y la entidad de un CRUD existente', () => {
+    const def = definicionEjemplo();
+    def.crud.name = 'marcas-autos-nuevo';
+    // ruta 'catalogos' y entidad 'catalogo' quedan del ejemplo, como pasó
+    // en las exportaciones reales de Tipos Transporte y Marcas autos.
+    const errores = validarDefinicion(def);
+    expect(errores.some((e) => e.includes("ruta 'catalogos' ya existe"))).toBe(true);
+    expect(errores.some((e) => e.includes("entidad 'catalogo' ya existe"))).toBe(true);
+  });
+
+  it('rechaza reutilizar Marcas autos, el CRUD generado más reciente', () => {
+    const def = definicionEjemplo();
+    def.crud.name = 'marcas-autos';
+    def.crud.route = 'marcas-autos';
+    def.crud.entity = 'marca-auto';
+    const errores = validarDefinicion(def);
+    expect(errores.some((e) => e.includes("nombre 'marcas-autos' ya existe"))).toBe(true);
+    expect(errores.some((e) => e.includes("ruta 'marcas-autos' ya existe"))).toBe(true);
+    expect(errores.some((e) => e.includes("entidad 'marca-auto' ya existe"))).toBe(true);
   });
 
   it('rechaza propiedades duplicadas y select sin LOV', () => {

@@ -3,6 +3,27 @@ import { CampoCrud, CrudDefinition } from './crud-definition.model';
 const IDENTIFICADOR = /^[a-z][a-zA-Z0-9]*$/;
 const KEBAB = /^[a-z][a-z0-9-]*$/;
 
+/**
+ * Nombres, rutas y entidades que ya existen en el sistema. El panel crea
+ * CRUDs nuevos, así que una definición no puede reutilizarlos: al generar
+ * un CRUD nuevo hay que agregar aquí su nombre, ruta y entidad.
+ */
+const NOMBRES_EXISTENTES = new Set([
+  'inicio',
+  'catalogos',
+  'tipos-transporte',
+  'marcas-autos',
+  'crear-crud',
+]);
+const RUTAS_EXISTENTES = new Set([
+  'inicio',
+  'catalogos',
+  'tipos-transporte',
+  'marcas-autos',
+  'crear-crud',
+]);
+const ENTIDADES_EXISTENTES = new Set(['catalogo', 'tipo-transporte', 'marca-auto']);
+
 /** Validación de la definición según las reglas del esquema de metadatos. */
 export function validarDefinicion(def: CrudDefinition): string[] {
   const errores: string[] = [];
@@ -10,6 +31,15 @@ export function validarDefinicion(def: CrudDefinition): string[] {
   if (!KEBAB.test(def.crud.entity)) errores.push('La entidad debe ser kebab-case en singular (ej. orden-compra).');
   if (!def.crud.title.trim()) errores.push('El título del CRUD es requerido.');
   if (!KEBAB.test(def.crud.route)) errores.push('La ruta debe ser kebab-case sin diagonal inicial.');
+  if (NOMBRES_EXISTENTES.has(def.crud.name)) {
+    errores.push(`El nombre '${def.crud.name}' ya existe en el sistema; usa un nombre nuevo para este CRUD.`);
+  }
+  if (RUTAS_EXISTENTES.has(def.crud.route)) {
+    errores.push(`La ruta '${def.crud.route}' ya existe en el sistema; usa una ruta nueva para este CRUD.`);
+  }
+  if (ENTIDADES_EXISTENTES.has(def.crud.entity)) {
+    errores.push(`La entidad '${def.crud.entity}' ya existe en el sistema; usa una entidad nueva para este CRUD.`);
+  }
   if (!def.fields.length) errores.push('Define al menos un campo.');
 
   const vistas = new Set<string>();
