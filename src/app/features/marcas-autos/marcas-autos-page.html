@@ -1,0 +1,160 @@
+<app-page-header
+  titulo="Marcas autos"
+  subtitulo="CRUD generado desde el panel CREAR CRUD: clave, descripción, status y modelo."
+/>
+
+<section class="panel">
+  <form class="filtros" [formGroup]="filtrosForm" (ngSubmit)="buscar()">
+    <label>
+      <span>Clave</span>
+      <input
+        pInputText
+        appOnlyNumbers
+        formControlName="clave"
+        placeholder="Buscar por clave"
+        inputmode="numeric"
+        maxlength="10"
+      />
+    </label>
+    <label>
+      <span>Descripción</span>
+      <input
+        pInputText
+        appUpperCase
+        formControlName="descripcion"
+        placeholder="Buscar por descripción"
+        maxlength="25"
+      />
+    </label>
+    <label>
+      <span>Status</span>
+      <p-select
+        formControlName="status"
+        [options]="opcionesStatusFiltro()"
+        optionLabel="label"
+        optionValue="value"
+        [style]="{ width: '100%' }"
+      />
+    </label>
+    <label>
+      <span>Modelo</span>
+      <input
+        pInputText
+        formControlName="modelo"
+        placeholder="Buscar por modelo"
+      />
+    </label>
+    <div class="filtros__acciones">
+      <p-button label="Buscar" icon="pi pi-search" type="submit" />
+      <p-button
+        label="Limpiar"
+        icon="pi pi-filter-slash"
+        severity="secondary"
+        [outlined]="true"
+        type="button"
+        (onClick)="limpiar()"
+      />
+    </div>
+  </form>
+
+  <div class="toolbar">
+    <span class="toolbar__total">{{ resultado().totalElements }} registro(s)</span>
+    <div class="toolbar__acciones">
+      <p-button
+        label="Excel"
+        icon="pi pi-file-excel"
+        severity="success"
+        [outlined]="true"
+        [loading]="exportando()"
+        (onClick)="exportarExcel()"
+      />
+      <p-button label="Nuevo" icon="pi pi-plus" (onClick)="nuevo()" />
+    </div>
+  </div>
+
+  <p-table
+    [value]="resultado().content"
+    [lazy]="true"
+    (onLazyLoad)="alCargarLazy($event)"
+    [paginator]="true"
+    [rows]="query().size"
+    [first]="primerRegistro()"
+    [totalRecords]="resultado().totalElements"
+    [rowsPerPageOptions]="[10, 20, 50]"
+    [sortField]="query().sortField"
+    [sortOrder]="query().sortDirection === 'asc' ? 1 : -1"
+    [loading]="cargando()"
+    dataKey="id"
+    [rowHover]="true"
+    currentPageReportTemplate="Mostrando {first} a {last} de {totalRecords} registros"
+    [showCurrentPageReport]="true"
+  >
+    <ng-template #header>
+      <tr>
+        <th pSortableColumn="clave" style="width: 18%">
+          Clave <p-sortIcon field="clave" />
+        </th>
+        <th pSortableColumn="descripcion">
+          Descripción <p-sortIcon field="descripcion" />
+        </th>
+        <th pSortableColumn="status" style="width: 14%">
+          Status <p-sortIcon field="status" />
+        </th>
+        <th pSortableColumn="modelo">
+          Modelo <p-sortIcon field="modelo" />
+        </th>
+        <th style="width: 10rem">Acciones</th>
+      </tr>
+    </ng-template>
+
+    <ng-template #body let-item>
+      <tr>
+        <td><strong>{{ item.clave }}</strong></td>
+        <td>{{ item.descripcion }}</td>
+        <td>
+          <p-tag
+            [value]="item.status === 'A' ? 'Activo' : 'Inactivo'"
+            [severity]="item.status === 'A' ? 'success' : 'secondary'"
+          />
+        </td>
+        <td>{{ item.modelo }}</td>
+        <td>
+          <div class="acciones">
+            <p-button
+              icon="pi pi-pencil"
+              [text]="true"
+              [rounded]="true"
+              severity="secondary"
+              ariaLabel="Editar"
+              (onClick)="editar(item)"
+            />
+            <p-button
+              [icon]="item.status === 'A' ? 'pi pi-ban' : 'pi pi-check-circle'"
+              [text]="true"
+              [rounded]="true"
+              [severity]="item.status === 'A' ? 'danger' : 'success'"
+              [ariaLabel]="item.status === 'A' ? 'Desactivar' : 'Activar'"
+              (onClick)="confirmarCambioStatus(item)"
+            />
+          </div>
+        </td>
+      </tr>
+    </ng-template>
+
+    <ng-template #emptymessage>
+      <tr>
+        <td colspan="5" class="vacio">
+          No se encontraron registros con los filtros actuales.
+        </td>
+      </tr>
+    </ng-template>
+  </p-table>
+</section>
+
+<app-marca-auto-form-dialog
+  [(visible)]="dialogoVisible"
+  [item]="itemEditando()"
+  [guardando]="guardando()"
+  [opcionesStatus]="opcionesStatus()"
+  (guardar)="guardar($event)"
+/>

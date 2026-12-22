@@ -1,0 +1,210 @@
+{
+  "crud": {
+    "deleteMode": "logical",
+    "entity": "marca-auto",
+    "idProperty": "id",
+    "menuIcon": "pi pi-list",
+    "name": "marcas-autos",
+    "route": "marcas-autos",
+    "title": "Marcas autos"
+  },
+  "endpoints": [
+    {
+      "method": "POST",
+      "name": "getAllDataPagination",
+      "payload": {
+        "filters": {
+          "clave": "",
+          "descripcion": "",
+          "modelo": "",
+          "status": "T"
+        },
+        "page": 0,
+        "size": 10,
+        "sortDirection": "asc",
+        "sortField": "clave"
+      },
+      "response": {
+        "content": [
+          {
+            "clave": 1001,
+            "descripcion": "NISSAN",
+            "id": 1,
+            "modelo": "Versa",
+            "status": "A"
+          }
+        ],
+        "page": 0,
+        "size": 10,
+        "totalElements": 1,
+        "totalPages": 1
+      },
+      "url": "/api/catalogos/marcasAutos/getAllDataPagination"
+    },
+    {
+      "method": "POST",
+      "name": "getDataById",
+      "payload": {
+        "id": 1
+      },
+      "response": {
+        "clave": 1001,
+        "descripcion": "NISSAN",
+        "id": 1,
+        "modelo": "Versa",
+        "status": "A"
+      },
+      "url": "/api/catalogos/marcasAutos/getDataById"
+    },
+    {
+      "method": "POST",
+      "name": "create",
+      "payload": {
+        "clave": 1009,
+        "descripcion": "NISSAN",
+        "modelo": "Versa",
+        "status": "A"
+      },
+      "response": {
+        "clave": 1009,
+        "descripcion": "NISSAN",
+        "id": 57,
+        "modelo": "Versa",
+        "status": "A"
+      },
+      "url": "/api/catalogos/marcasAutos/create"
+    },
+    {
+      "method": "POST",
+      "name": "update",
+      "payload": {
+        "clave": 1001,
+        "descripcion": "NISSAN",
+        "id": 1,
+        "modelo": "Versa",
+        "status": "A"
+      },
+      "response": {
+        "clave": 1001,
+        "descripcion": "NISSAN",
+        "id": 1,
+        "modelo": "Versa",
+        "status": "A"
+      },
+      "url": "/api/catalogos/marcasAutos/update"
+    },
+    {
+      "method": "POST",
+      "name": "delete",
+      "payload": {
+        "id": 1
+      },
+      "response": {
+        "clave": 1001,
+        "descripcion": "NISSAN",
+        "id": 1,
+        "modelo": "Versa",
+        "status": "I"
+      },
+      "url": "/api/catalogos/marcasAutos/delete"
+    }
+  ],
+  "export": {
+    "excel": true,
+    "pdf": false
+  },
+  "fields": [
+    {
+      "default": null,
+      "defaultFilter": null,
+      "directive": "onlyNumbers",
+      "disabled": false,
+      "editable": true,
+      "inFilter": true,
+      "inForm": true,
+      "inGrid": true,
+      "inputType": "text",
+      "label": "Clave",
+      "lov": null,
+      "max": null,
+      "maxLength": 10,
+      "min": null,
+      "pipe": null,
+      "popup": null,
+      "property": "clave",
+      "required": true,
+      "sortable": true,
+      "type": "number",
+      "visible": true
+    },
+    {
+      "default": null,
+      "defaultFilter": null,
+      "directive": "upperCase",
+      "disabled": false,
+      "editable": true,
+      "inFilter": true,
+      "inForm": true,
+      "inGrid": true,
+      "inputType": "text",
+      "label": "Descripción",
+      "lov": null,
+      "max": null,
+      "maxLength": 25,
+      "min": null,
+      "pipe": null,
+      "popup": null,
+      "property": "descripcion",
+      "required": true,
+      "sortable": true,
+      "type": "string",
+      "visible": true
+    },
+    {
+      "default": "A",
+      "defaultFilter": "T",
+      "directive": null,
+      "disabled": false,
+      "editable": true,
+      "inFilter": true,
+      "inForm": true,
+      "inGrid": true,
+      "inputType": "select",
+      "label": "Status",
+      "lov": "getStatus",
+      "max": null,
+      "maxLength": null,
+      "min": null,
+      "pipe": null,
+      "popup": null,
+      "property": "status",
+      "required": true,
+      "sortable": true,
+      "type": "string",
+      "visible": true
+    },
+    {
+      "default": null,
+      "defaultFilter": null,
+      "directive": null,
+      "disabled": false,
+      "editable": true,
+      "inFilter": true,
+      "inForm": true,
+      "inGrid": true,
+      "inputType": "text",
+      "label": "Modelo",
+      "lov": null,
+      "max": null,
+      "maxLength": null,
+      "min": null,
+      "pipe": null,
+      "popup": null,
+      "property": "modelo",
+      "required": true,
+      "sortable": true,
+      "type": "string",
+      "visible": true
+    }
+  ]
+}
