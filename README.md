@@ -82,6 +82,16 @@ npm test        # tests unitarios (Vitest)
   directiva ni máximo, cinco endpoints POST mock bajo
   `/api/catalogos/marcasAutos/`, baja lógica y **Export Excel en cliente**
   sobre los registros filtrados.
+- **CRUD Permisos** (`src/app/features/usuarios/`, ruta `/usuarios`):
+  tercer CRUD generado con la skill `generar-crud-angular-primeng` desde
+  una especificación exportada del panel (ver
+  `docs/generador-crud/especificacion-crud-usuarios-permisos.md`). Clave
+  numérica Only Numbers (máx. 10) **Disabled** en el formulario: la genera
+  el servidor de forma consecutiva al crear (el payload de `create` va sin
+  clave) y en filtros sí se captura para buscar por ella. Nombre UpperCase
+  (máx. 25), status A/I desde la LOV `getStatus()`, cinco endpoints POST
+  mock bajo `/api/usuarios/`, baja lógica y **Export Excel en cliente**
+  sobre los registros filtrados.
 - **Inicio** con acceso a los módulos.
 
 ## Qué es mock y cómo se conecta el backend real

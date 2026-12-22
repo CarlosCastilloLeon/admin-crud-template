@@ -37,6 +37,11 @@ export const routes: Routes = [
           ),
       },
       {
+        path: 'usuarios',
+        loadComponent: () =>
+          import('./features/usuarios/usuarios-page').then((m) => m.UsuariosPage),
+      },
+      {
         path: 'crear-crud',
         loadComponent: () =>
           import('./features/crear-crud/crear-crud-page').then(

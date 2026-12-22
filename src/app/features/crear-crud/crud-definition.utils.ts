@@ -13,6 +13,7 @@ const NOMBRES_EXISTENTES = new Set([
   'catalogos',
   'tipos-transporte',
   'marcas-autos',
+  'usuarios',
   'crear-crud',
 ]);
 const RUTAS_EXISTENTES = new Set([
@@ -20,9 +21,15 @@ const RUTAS_EXISTENTES = new Set([
   'catalogos',
   'tipos-transporte',
   'marcas-autos',
+  'usuarios',
   'crear-crud',
 ]);
-const ENTIDADES_EXISTENTES = new Set(['catalogo', 'tipo-transporte', 'marca-auto']);
+const ENTIDADES_EXISTENTES = new Set([
+  'catalogo',
+  'tipo-transporte',
+  'marca-auto',
+  'usuario',
+]);
 
 /** Validación de la definición según las reglas del esquema de metadatos. */
 export function validarDefinicion(def: CrudDefinition): string[] {

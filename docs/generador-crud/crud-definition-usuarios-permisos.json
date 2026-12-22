@@ -1,0 +1,178 @@
+{
+  "crud": {
+    "deleteMode": "logical",
+    "entity": "usuario",
+    "idProperty": "id",
+    "menuIcon": "pi pi-list",
+    "name": "usuarios",
+    "route": "usuarios",
+    "title": "Permisos"
+  },
+  "endpoints": [
+    {
+      "method": "POST",
+      "name": "getAllDataPagination",
+      "payload": {
+        "filters": {
+          "clave": "",
+          "nombre": "",
+          "status": "T"
+        },
+        "page": 0,
+        "size": 10,
+        "sortDirection": "asc",
+        "sortField": "clave"
+      },
+      "response": {
+        "content": [
+          {
+            "clave": 1001,
+            "id": 1,
+            "nombre": "ADMINISTRADOR",
+            "status": "A"
+          }
+        ],
+        "page": 0,
+        "size": 10,
+        "totalElements": 1,
+        "totalPages": 1
+      },
+      "url": "/api/usuarios/getAllDataPagination"
+    },
+    {
+      "method": "POST",
+      "name": "getDataById",
+      "payload": {
+        "id": 1
+      },
+      "response": {
+        "clave": 1001,
+        "id": 1,
+        "nombre": "ADMINISTRADOR",
+        "status": "A"
+      },
+      "url": "/api/usuarios/getDataById"
+    },
+    {
+      "method": "POST",
+      "name": "create",
+      "payload": {
+        "nombre": "NUEVO PERMISO",
+        "status": "A"
+      },
+      "response": {
+        "clave": 1037,
+        "id": 37,
+        "nombre": "NUEVO PERMISO",
+        "status": "A"
+      },
+      "url": "/api/usuarios/create"
+    },
+    {
+      "method": "POST",
+      "name": "update",
+      "payload": {
+        "clave": 1001,
+        "id": 1,
+        "nombre": "ADMINISTRADOR",
+        "status": "A"
+      },
+      "response": {
+        "clave": 1001,
+        "id": 1,
+        "nombre": "ADMINISTRADOR",
+        "status": "A"
+      },
+      "url": "/api/usuarios/update"
+    },
+    {
+      "method": "POST",
+      "name": "delete",
+      "payload": {
+        "id": 1
+      },
+      "response": {
+        "clave": 1001,
+        "id": 1,
+        "nombre": "ADMINISTRADOR",
+        "status": "I"
+      },
+      "url": "/api/usuarios/delete"
+    }
+  ],
+  "export": {
+    "excel": true,
+    "pdf": false
+  },
+  "fields": [
+    {
+      "default": null,
+      "defaultFilter": null,
+      "directive": "onlyNumbers",
+      "disabled": true,
+      "editable": false,
+      "inFilter": true,
+      "inForm": true,
+      "inGrid": true,
+      "inputType": "text",
+      "label": "Clave",
+      "lov": null,
+      "max": null,
+      "maxLength": 10,
+      "min": null,
+      "pipe": null,
+      "popup": null,
+      "property": "clave",
+      "required": true,
+      "sortable": true,
+      "type": "number",
+      "visible": true
+    },
+    {
+      "default": null,
+      "defaultFilter": null,
+      "directive": "upperCase",
+      "disabled": false,
+      "editable": true,
+      "inFilter": true,
+      "inForm": true,
+      "inGrid": true,
+      "inputType": "text",
+      "label": "Nombre",
+      "lov": null,
+      "max": null,
+      "maxLength": 25,
+      "min": null,
+      "pipe": null,
+      "popup": null,
+      "property": "nombre",
+      "required": true,
+      "sortable": true,
+      "type": "string",
+      "visible": true
+    },
+    {
+      "default": "A",
+      "defaultFilter": "T",
+      "directive": null,
+      "disabled": false,
+      "editable": true,
+      "inFilter": true,
+      "inForm": true,
+      "inGrid": true,
+      "inputType": "select",
+      "label": "Status",
+      "lov": "getStatus",
+      "max": null,
+      "maxLength": null,
+      "min": null,
+      "pipe": null,
+      "popup": null,
+      "property": "status",
+      "required": true,
+      "sortable": true,
+      "type": "string",
+      "visible": true
+    }
+  ]
+}
