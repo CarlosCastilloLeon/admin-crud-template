@@ -22,6 +22,13 @@ export const routes: Routes = [
         loadComponent: () =>
           import('./features/catalogos/catalogos-page').then((m) => m.CatalogosPage),
       },
+      {
+        path: 'crear-crud',
+        loadComponent: () =>
+          import('./features/crear-crud/crear-crud-page').then(
+            (m) => m.CrearCrudPage,
+          ),
+      },
       { path: '**', redirectTo: 'inicio' },
     ],
   },

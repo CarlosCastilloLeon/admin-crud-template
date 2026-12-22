@@ -35,6 +35,7 @@ export class AdminLayout {
   protected readonly menu: MenuItem[] = [
     { etiqueta: 'Inicio', icono: 'pi pi-home', ruta: '/inicio' },
     { etiqueta: 'Catálogos', icono: 'pi pi-list', ruta: '/catalogos' },
+    { etiqueta: 'CREAR CRUD', icono: 'pi pi-wrench', ruta: '/crear-crud' },
   ];
 
   protected cerrarSesion(): void {
