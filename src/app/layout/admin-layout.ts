@@ -37,6 +37,7 @@ export class AdminLayout {
     { etiqueta: 'Catálogos', icono: 'pi pi-list', ruta: '/catalogos' },
     { etiqueta: 'Tipos Transporte', icono: 'pi pi-list', ruta: '/tipos-transporte' },
     { etiqueta: 'Marcas autos', icono: 'pi pi-list', ruta: '/marcas-autos' },
+    { etiqueta: 'Permisos', icono: 'pi pi-list', ruta: '/usuarios' },
     { etiqueta: 'CREAR CRUD', icono: 'pi pi-wrench', ruta: '/crear-crud' },
   ];
 

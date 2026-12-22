@@ -42,6 +42,17 @@ describe('crud-definition.utils', () => {
     expect(errores.some((e) => e.includes("entidad 'marca-auto' ya existe"))).toBe(true);
   });
 
+  it('rechaza reutilizar Permisos (usuarios), el CRUD generado más reciente', () => {
+    const def = definicionEjemplo();
+    def.crud.name = 'usuarios';
+    def.crud.route = 'usuarios';
+    def.crud.entity = 'usuario';
+    const errores = validarDefinicion(def);
+    expect(errores.some((e) => e.includes("nombre 'usuarios' ya existe"))).toBe(true);
+    expect(errores.some((e) => e.includes("ruta 'usuarios' ya existe"))).toBe(true);
+    expect(errores.some((e) => e.includes("entidad 'usuario' ya existe"))).toBe(true);
+  });
+
   it('rechaza propiedades duplicadas y select sin LOV', () => {
     const def = definicionEjemplo();
     def.fields[1].property = 'clave';
