@@ -63,6 +63,16 @@ npm test        # tests unitarios (Vitest)
   generar el código con la skill `generar-crud-angular-primeng` (ver
   `docs/generador-crud/`). El panel no genera archivos desde el navegador;
   guarda el borrador en localStorage.
+- **CRUD Tipos Transporte** (`src/app/features/tipos-transporte/`, ruta
+  `/tipos-transporte`): primer CRUD generado con la skill
+  `generar-crud-angular-primeng` desde una especificación exportada del
+  panel (ver `docs/generador-crud/especificacion-crud-tipos-transporte.md`).
+  Clave numérica con directiva Only Numbers (máx. 10), descripción UpperCase
+  (máx. 25), status A/I desde la LOV `getStatus()` del servicio, cinco
+  endpoints POST mock bajo `/api/catalogos/tiposTransporte/`, baja lógica y
+  **Export Excel en cliente** sobre los registros filtrados (SpreadsheetML
+  `.xls`, sin dependencias nuevas). Las directivas compartidas viven en
+  `src/app/shared/only-numbers.directive.ts` y `upper-case.directive.ts`.
 - **Inicio** con acceso a los módulos.
 
 ## Qué es mock y cómo se conecta el backend real
